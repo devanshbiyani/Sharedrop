@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareDrop - Instant File Sharing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="mb-8 text-center">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">ShareDrop</h1>
+            <p class="text-gray-600">Share files instantly with just a room key</p>
+        </header>
+
+        <main class="max-w-2xl mx-auto">
+            <div id="joinRoomSection" class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold mb-4">Join or Create a Room</h2>
+                <div class="flex">
+                    <input type="text" id="roomKey" placeholder="Enter room key" 
+                        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button id="joinRoomBtn" 
+                        class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-r-lg transition duration-200">
+                        Join
+                    </button>
+                </div>
+            </div>
+
+            <div id="roomSection" class="hidden bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold">Room: <span id="currentRoom" class="text-blue-500"></span></h2>
+                    <button id="leaveRoomBtn" 
+                        class="text-red-500 hover:text-red-700 flex items-center">
+                        <i data-feather="log-out" class="mr-1"></i> Leave
+                    </button>
+                </div>
+
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 mb-4 text-center">
+                    <div id="dropArea" class="cursor-pointer">
+                        <i data-feather="upload" class="w-12 h-12 mx-auto text-gray-400 mb-2"></i>
+                        <p class="text-gray-600 mb-1">Drag & drop files here or</p>
+                        <input type="file" id="fileInput" class="hidden" multiple>
+                        <label for="fileInput" class="text-blue-500 hover:text-blue-700 cursor-pointer font-medium">
+                            Browse Files
+                        </label>
+                    </div>
+                </div>
+
+                <div id="fileList" class="space-y-2">
+                    <!-- Files will appear here -->
+                </div>
+
+                <div class="mt-4">
+                    <div class="flex items-center">
+                        <input type="text" id="shareLink" readonly 
+                            class="flex-grow px-4 py-2 border border-gray-300 rounded-l-lg bg-gray-100">
+                        <button id="copyLinkBtn" 
+                            class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-r-lg transition duration-200">
+                            <i data-feather="copy"></i>
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1">Share this link with others to join the room</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
